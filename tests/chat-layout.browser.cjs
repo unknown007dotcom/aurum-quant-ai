@@ -32,6 +32,7 @@ const server = http.createServer(async (req, res) => {
         "modules/chat-persona.mjs",
         "modules/chat-market-evidence.mjs",
         "modules/chat-news-evidence.mjs",
+        "modules/economic-calendar-evidence.mjs",
         "modules/chat-news-panel.mjs",
       ].some((name) => file === path.join(ROOT, name)) ||
       file.startsWith(path.join(ROOT, "assets") + path.sep);
