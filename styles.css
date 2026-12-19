@@ -145,6 +145,62 @@ body::before {
   max-width: 900px;
 }
 
+.seo-overview {
+  margin: 0 0 22px;
+  padding: 24px 28px;
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-xl);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.seo-overview-copy {
+  max-width: 1000px;
+}
+
+.seo-overview-copy h2 {
+  margin: 0 0 10px;
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  line-height: 1.25;
+}
+
+.seo-overview-copy > p:last-child,
+.seo-feature-grid p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.seo-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.seo-feature-grid article {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-lg);
+  background: var(--panel-soft);
+}
+
+.seo-feature-grid h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.seo-overview-note {
+  margin: 16px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--panel-border);
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
 .hero-brand {
   display: inline-flex;
   align-items: center;
