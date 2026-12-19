@@ -256,6 +256,8 @@ async function main() {
     "logo.svg",
     "favicon.svg",
     "candle_guide.png",
+    "robots.txt",
+    "sitemap.xml",
     "assets",
     "modules",
   ])

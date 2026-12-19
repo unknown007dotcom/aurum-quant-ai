@@ -76,6 +76,8 @@ const MIME_TYPES = {
   ".webp": "image/webp",
   ".css": "text/css; charset=utf-8",
   ".json": "application/json; charset=utf-8",
+  ".xml": "application/xml; charset=utf-8",
+  ".txt": "text/plain; charset=utf-8",
   ".ico": "image/x-icon",
   ".svg": "image/svg+xml",
   ".png": "image/png",
@@ -223,7 +225,7 @@ function createResponseAdapter(nodeRes) {
 
 function serveStatic(requestPath, res) {
   const safePath = requestPath === "/" ? "/index.html" : requestPath;
-  const publicFiles = new Set(["/index.html", "/chat.html", "/history.html", "/app.js", "/chat.js", "/history.js", "/styles.css", "/chat.css", "/logo.svg", "/favicon.svg", "/candle_guide.png"]);
+  const publicFiles = new Set(["/index.html", "/chat.html", "/history.html", "/app.js", "/chat.js", "/history.js", "/styles.css", "/chat.css", "/logo.svg", "/favicon.svg", "/candle_guide.png", "/robots.txt", "/sitemap.xml"]);
   const publicAsset = /^\/(?:assets|modules)\//.test(safePath) && !safePath.split("/").some(part => part.startsWith("."));
   if (!publicFiles.has(safePath) && !publicAsset) return sendJson(res, 404, { message: "File not found." });
   const filePath = path.join(ROOT, safePath);

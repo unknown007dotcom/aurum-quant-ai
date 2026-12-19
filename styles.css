@@ -3171,6 +3171,18 @@ button:disabled {
   #debateCouncilModal button { transition: none; }
 }
 
+.site-footer {
+  max-width: 1200px;
+  margin: 24px auto 0;
+  padding: 18px 20px 30px;
+  color: var(--muted);
+  font-size: .78rem;
+  line-height: 1.65;
+  text-align: center;
+}
+.site-footer p { max-width: 900px; margin: 0 auto; }
+.site-footer strong { color: var(--text); }
+
 /* Optional research overlay belongs only to the terminal, not Chat Mode. */
 .analysis-skills-panel { grid-column: 1 / -1; }
 .analysis-skills-controls { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }

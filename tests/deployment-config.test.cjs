@@ -33,3 +33,34 @@ test("application Worker defaults agree with the canonical Worker name", () => {
     assert.ok(read(file).includes(expectedHost), `${file} should point at ${expectedHost}`);
   }
 });
+
+test("public landing page has canonical, descriptive and social metadata without fabricated ratings", () => {
+  const index = read("index.html");
+  assert.ok(index.includes("<title>XAUUSD Analysis &amp; Trading Tools | Aurum Quant AI</title>"));
+  assert.match(index, /<meta name="description" content="[^"]{80,180}">/);
+  assert.ok(index.includes('<link rel="canonical" href="https://aurum-quant-ai.vercel.app/">'));
+  assert.ok(index.includes('<meta property="og:image" content="https://aurum-quant-ai.vercel.app/assets/og-aurum-quant-ai.png">'));
+  assert.ok(index.includes('<meta name="twitter:card" content="summary_large_image">'));
+  const jsonLd = index.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(jsonLd, "WebSite JSON-LD should be present");
+  assert.equal(JSON.parse(jsonLd[1]).url, "https://aurum-quant-ai.vercel.app/");
+  assert.doesNotMatch(index, /aggregateRating|reviewCount|"ratingValue"/);
+  const image = fs.readFileSync(path.join(root, "assets/og-aurum-quant-ai.png"));
+  assert.equal(image.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
+  assert.equal(image.readUInt32BE(16), 1200);
+  assert.equal(image.readUInt32BE(20), 630);
+});
+
+test("application utility routes are noindex and crawl files only advertise the canonical landing page", () => {
+  for (const file of ["chat.html", "history.html"])
+    assert.match(read(file), /<meta name="robots" content="noindex,follow"\s*\/?\s*>/);
+  const robots = read("robots.txt");
+  assert.ok(robots.includes("User-agent: *"));
+  assert.ok(robots.includes("Disallow: /api/"));
+  assert.ok(robots.includes("Sitemap: https://aurum-quant-ai.vercel.app/sitemap.xml"));
+  const sitemap = read("sitemap.xml");
+  assert.ok(sitemap.includes("<loc>https://aurum-quant-ai.vercel.app/</loc>"));
+  assert.ok(read("tools/build-vercel.cjs").includes('"robots.txt"'));
+  assert.ok(read("tools/build-vercel.cjs").includes('"sitemap.xml"'));
+  assert.ok(read("server.js").includes('"/robots.txt", "/sitemap.xml"'));
+});
