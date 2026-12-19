@@ -28,36 +28,61 @@ jobs:
       - name: Run unit and backtest suites
         run: npm test
       - name: Browser regression — chat layout
-        id: chat-layout
-        run: npm run test:chat-layout
-        continue-on-error: true
+        id: chat_layout
+        run: |
+          set +e
+          npm run test:chat-layout
+          result=$?
+          echo "exit_code=$result" >> "$GITHUB_OUTPUT"
+          exit 0
       - name: Browser regression — terminal AI routing
-        id: ai-routing
-        run: npm run test:ai-ui
-        continue-on-error: true
+        id: ai_routing
+        run: |
+          set +e
+          npm run test:ai-ui
+          result=$?
+          echo "exit_code=$result" >> "$GITHUB_OUTPUT"
+          exit 0
       - name: Browser regression — market context
-        id: market-context
-        run: npm run test:chat-market
-        continue-on-error: true
+        id: market_context
+        run: |
+          set +e
+          npm run test:chat-market
+          result=$?
+          echo "exit_code=$result" >> "$GITHUB_OUTPUT"
+          exit 0
       - name: Browser regression — streaming chat
-        id: streaming-chat
-        run: npm run test:chat-stream
-        continue-on-error: true
+        id: streaming_chat
+        run: |
+          set +e
+          npm run test:chat-stream
+          result=$?
+          echo "exit_code=$result" >> "$GITHUB_OUTPUT"
+          exit 0
       - name: Browser regression — news desk
-        id: news-desk
-        run: npm run test:chat-news
-        continue-on-error: true
+        id: news_desk
+        run: |
+          set +e
+          npm run test:chat-news
+          result=$?
+          echo "exit_code=$result" >> "$GITHUB_OUTPUT"
+          exit 0
       - name: Require all browser regressions to pass
         if: always()
         run: |
-          if [[ "${{ steps.chat-layout.outcome }}" == "failure" || \
-                "${{ steps.ai-routing.outcome }}" == "failure" || \
-                "${{ steps.market-context.outcome }}" == "failure" || \
-                "${{ steps.streaming-chat.outcome }}" == "failure" || \
-                "${{ steps.news-desk.outcome }}" == "failure" ]]; then
-            echo "One or more browser regression suites failed."
-            exit 1
-          fi
+          failed=0
+          for result in \
+            "chat layout:${{ steps.chat_layout.outputs.exit_code }}" \
+            "terminal AI routing:${{ steps.ai_routing.outputs.exit_code }}" \
+            "market context:${{ steps.market_context.outputs.exit_code }}" \
+            "streaming chat:${{ steps.streaming_chat.outputs.exit_code }}" \
+            "news desk:${{ steps.news_desk.outputs.exit_code }}"; do
+            if [[ "$result" != *":0" ]]; then
+              echo "Browser regression failed — $result"
+              failed=1
+            fi
+          done
+          exit "$failed"
       - name: Validate Cloudflare Worker bundle
         run: npm run check-build
       - name: Validate Vercel package
