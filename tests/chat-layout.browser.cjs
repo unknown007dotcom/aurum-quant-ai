@@ -128,6 +128,7 @@ async function run() {
       });
     });
     await context.route("**/api/market-news", (route) => route.fulfill({ json: { type: "market_news", readOnly: true, status: "unavailable", checkedAt: new Date().toISOString(), items: [], sources: [] } }));
+    await context.route("**/api/economic-calendar", (route) => route.fulfill({ json: { type: "economic_calendar", readOnly: true, status: "unavailable", checkedAt: new Date().toISOString(), events: [], sources: [] } }));
     await page.goto(`http://127.0.0.1:${server.address().port}/chat.html`);
     await page.locator('#providerStatus[data-state="configured"]').waitFor();
 

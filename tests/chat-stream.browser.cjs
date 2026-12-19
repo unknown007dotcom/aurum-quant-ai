@@ -90,12 +90,14 @@ async function run() {
       const url = new URL(request.url());
       if (
         url.origin !== origin ||
-        (url.pathname.startsWith("/api/") && !["/api/chat", "/api/market-news"].includes(url.pathname))
+        (url.pathname.startsWith("/api/") && !["/api/chat", "/api/market-news", "/api/economic-calendar"].includes(url.pathname))
       )
         forbidden.push(request.url());
       if (url.pathname === "/api/chat" && request.method() === "POST")
         posts.push(request.postDataJSON());
     });
+    await context.route("**/api/market-news", (route) => route.fulfill({ json: { type: "market_news", readOnly: true, status: "unavailable", checkedAt: new Date().toISOString(), items: [], sources: [] } }));
+    await context.route("**/api/economic-calendar", (route) => route.fulfill({ json: { type: "economic_calendar", readOnly: true, status: "unavailable", checkedAt: new Date().toISOString(), events: [], sources: [] } }));
     await page.goto(`${origin}/chat.html`);
     await page.locator('#providerStatus[data-state="configured"]').waitFor();
     const savedChat = () =>

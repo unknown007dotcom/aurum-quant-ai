@@ -63,6 +63,7 @@ const frame = (name, payload) =>
       posts = [];
     let state = "available",
       newsRequests = 0,
+      calendarRequests = 0,
       networkFailure = false,
       unqualifiedTime = false;
     const snapshot = () => {
@@ -139,6 +140,31 @@ const frame = (name, payload) =>
         ],
       };
     };
+    const calendarSnapshot = () => {
+      const checkedAt = new Date().toISOString();
+      return {
+        type: "economic_calendar",
+        readOnly: true,
+        status: "available",
+        checkedAt,
+        events: [
+          {
+            id: "fixture-cpi",
+            title: 'TEST fixture: CPI release <img src=x onerror="window.injected=true">',
+            url: "https://www.bls.gov/news.release/cpi.htm",
+            sourceId: "bls-schedule",
+            kind: "report",
+            impact: "high",
+            currency: "USD",
+            startsAt: new Date(Date.now() + 15 * 60000).toISOString(),
+            endsAt: null,
+          },
+        ],
+        sources: [
+          { id: "bls-schedule", status: "ok", checkedAt, fetchedAt: checkedAt },
+        ],
+      };
+    };
     page.on("pageerror", (error) => errors.push(error.message));
     await context.route("**/*", async (route) => {
       const req = route.request(),
@@ -154,6 +180,13 @@ const frame = (name, payload) =>
         assert.equal(req.headers().authorization, undefined);
         if (networkFailure) return route.abort();
         return route.fulfill({ json: snapshot() });
+      }
+      if (url.pathname === "/api/economic-calendar") {
+        calendarRequests++;
+        assert.equal(req.method(), "GET");
+        assert.equal(url.search, "");
+        if (networkFailure) return route.abort();
+        return route.fulfill({ json: calendarSnapshot() });
       }
       if (url.pathname === "/api/chat") {
         if (req.method() === "GET")
@@ -208,6 +241,13 @@ const frame = (name, payload) =>
     );
     assert.equal(await page.locator("#newsList .news-item").count(), 2);
     assert.equal(await page.locator("#newsList img").count(), 0);
+    assert.equal(await page.locator("#eventsList .event-item").count(), 1);
+    assert.match(await page.locator("#eventsStatus").innerText(), /Upcoming events checked/);
+    assert.match(await page.locator("#eventsList").innerText(), /TEST fixture: CPI release/);
+    assert.equal(await page.locator("#eventsList img").count(), 0);
+    assert.ok(await page.locator("#eventsList time").first().getAttribute("datetime"));
+    assert.equal(await page.locator("#eventsList .event-title").getAttribute("href"), "https://www.bls.gov/news.release/cpi.htm");
+    assert.match(await page.locator("#eventsList").innerText(), /HIGH/);
     assert.equal(await page.evaluate(() => window.injected), undefined);
     assert.match(await page.locator("#newsList").innerText(), /Investing.com/);
     assert.doesNotMatch(
@@ -332,6 +372,8 @@ const frame = (name, payload) =>
     await page.locator("#refreshNewsButton").click();
     await page.locator('#marketNewsPanel[data-status="stale"]').waitFor();
     assert.match(await page.locator("#newsList").innerText(), /Cached/);
+    assert.match(await page.locator("#eventsStatus").innerText(), /Cached upcoming events/);
+    assert.match(await page.locator("#eventsList").innerText(), /Cached schedule item/);
     networkFailure = false;
     console.log(
       "PASS: Partial, stale, empty, unavailable and transport-failure states never claim breaking/live news.",
@@ -377,6 +419,7 @@ const frame = (name, payload) =>
     await page.locator('#marketNewsPanel[data-status="off"]').waitFor();
     assert.equal(await page.locator("#refreshNewsButton").isDisabled(), true);
     const before = newsRequests;
+    const calendarBefore = calendarRequests;
     await page.reload();
     await page.locator('#marketNewsPanel[data-status="off"]').waitFor();
     assert.equal(
@@ -384,6 +427,7 @@ const frame = (name, payload) =>
       before,
       "Opt-out must suppress automatic fetch on reload",
     );
+    assert.equal(calendarRequests, calendarBefore, "Opt-out must also suppress calendar fetches");
     assert.equal((await saved()).settings.newsContext, false);
     await page.locator("#messageInput").fill("Explain a reading list.");
     await page.locator("#sendButton").click();

@@ -103,6 +103,28 @@ export function newsEvidenceNode(value) {
   return card;
 }
 
+function eventLink(event) {
+  const row = node("li", "event-item");
+  const when = node("div", "event-when");
+  const time = node("time", "event-time", timeLabel(event.startsAt));
+  time.dateTime = event.startsAt;
+  when.append(time, node("span", "event-countdown", calendarCountdown(event.startsAt)));
+
+  const title = node("a", "event-title", event.title);
+  title.href = event.url;
+  title.target = "_blank";
+  title.rel = "noopener noreferrer";
+  title.referrerPolicy = "no-referrer";
+  const details = node("div", "news-meta");
+  details.append(
+    node("span", "news-publisher", event.source),
+    node("span", `event-impact event-impact-${event.impact}`, event.impact),
+    ...(event.cached ? [node("span", "news-age", "Cached schedule item")] : []),
+  );
+  row.append(when, title, details);
+  return row;
+}
+
 export function createNewsPanel({
   panel,
   list,
@@ -112,15 +134,48 @@ export function createNewsPanel({
   sources,
   refreshButton,
   askButton,
+  eventsList,
+  eventsStatus,
   fetchImpl = globalThis.fetch,
 }) {
   let enabled = null,
     snapshot = null,
+    calendar = null,
     controller = null,
     timer,
     generation = 0,
     nextCheckAt = 0,
-    listSignature = "";
+    listSignature = "",
+    eventsSignature = "";
+
+  function renderCalendar() {
+    if (!eventsList || !eventsStatus) return;
+    if (!calendar) {
+      eventsStatus.dataset.status = "loading";
+      eventsStatus.textContent = "Checking upcoming events…";
+      if (eventsSignature) eventsList.replaceChildren();
+      eventsSignature = "";
+      return;
+    }
+    const description = calendarStatusText(calendar);
+    eventsStatus.dataset.status = description.state;
+    eventsStatus.textContent = `${description.label}${description.detail ? `. ${description.detail}` : ""}`;
+    const signature = JSON.stringify(
+      calendar.events.map((event) => [
+        event.id,
+        event.title,
+        event.startsAt,
+        event.impact,
+        event.kind,
+        event.cached,
+      ]),
+    );
+    if (signature !== eventsSignature) {
+      eventsList.replaceChildren(...calendar.events.map(eventLink));
+      eventsSignature = signature;
+    }
+  }
+
   function render() {
     if (!enabled) {
       panel.dataset.status = "off";
@@ -132,6 +187,12 @@ export function createNewsPanel({
       sources.replaceChildren();
       coverage.textContent = "Public RSS sources";
       listSignature = "";
+      if (eventsList && eventsStatus) {
+        eventsList.replaceChildren();
+        eventsStatus.dataset.status = "off";
+        eventsStatus.textContent = "Upcoming events are paused with news context.";
+      }
+      eventsSignature = "";
       return;
     }
     const description = snapshot
@@ -144,6 +205,7 @@ export function createNewsPanel({
       : "No current headlines have been checked yet.";
     refreshButton.disabled = Boolean(controller);
     askButton.disabled = false;
+    renderCalendar();
     if (!snapshot) return;
     const signature = JSON.stringify(
       snapshot.items.map((item) => [
@@ -200,30 +262,6 @@ export function createNewsPanel({
         return row;
       }),
     );
-    if (eventsList && eventsStatus) {
-      const calendarDescription = calendar
-        ? calendarStatusText(calendar)
-        : { state: "loading", label: "Checking upcoming events…", detail: "" };
-      eventsStatus.textContent = `${calendarDescription.label}${calendarDescription.detail ? `. ${calendarDescription.detail}` : ""}`;
-      const signature = calendar
-        ? JSON.stringify(
-            calendar.events.map((event) => [
-              event.id,
-              event.title,
-              event.startsAt,
-              event.impact,
-              event.kind,
-              event.cached,
-            ]),
-          )
-        : "";
-      if (signature !== eventsSignature) {
-        eventsList.replaceChildren(
-          ...(calendar?.events || []).map((event) => eventLink(event)),
-        );
-        eventsSignature = signature;
-      }
-    }
   }
   function schedule() {
     clearTimeout(timer);
