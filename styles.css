@@ -146,6 +146,7 @@ body::before {
 }
 
 .seo-overview {
+  grid-column: 1 / -1;
   margin: 0 0 22px;
   padding: 24px 28px;
   border: 1px solid var(--panel-border);
