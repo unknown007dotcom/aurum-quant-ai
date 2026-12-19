@@ -29,23 +29,23 @@ jobs:
         run: npm test
       - name: Browser regression — chat layout
         id: chat_layout
-        run: npm run test:chat-layout
+        run: node tools/run-browser-ci.cjs test:chat-layout "chat layout"
         continue-on-error: true
       - name: Browser regression — terminal AI routing
         id: ai_routing
-        run: npm run test:ai-ui
+        run: node tools/run-browser-ci.cjs test:ai-ui "terminal AI routing"
         continue-on-error: true
       - name: Browser regression — market context
         id: market_context
-        run: npm run test:chat-market
+        run: node tools/run-browser-ci.cjs test:chat-market "market context"
         continue-on-error: true
       - name: Browser regression — streaming chat
         id: streaming_chat
-        run: npm run test:chat-stream
+        run: node tools/run-browser-ci.cjs test:chat-stream "streaming chat"
         continue-on-error: true
       - name: Browser regression — news desk
         id: news_desk
-        run: npm run test:chat-news
+        run: node tools/run-browser-ci.cjs test:chat-news "news desk"
         continue-on-error: true
       - name: Browser failure — chat layout
         if: always() && steps.chat_layout.outcome == 'failure'
