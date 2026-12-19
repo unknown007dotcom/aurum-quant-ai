@@ -27,13 +27,37 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Run unit and backtest suites
         run: npm test
-      - name: Run browser regression suites
+      - name: Browser regression — chat layout
+        id: chat-layout
+        run: npm run test:chat-layout
+        continue-on-error: true
+      - name: Browser regression — terminal AI routing
+        id: ai-routing
+        run: npm run test:ai-ui
+        continue-on-error: true
+      - name: Browser regression — market context
+        id: market-context
+        run: npm run test:chat-market
+        continue-on-error: true
+      - name: Browser regression — streaming chat
+        id: streaming-chat
+        run: npm run test:chat-stream
+        continue-on-error: true
+      - name: Browser regression — news desk
+        id: news-desk
+        run: npm run test:chat-news
+        continue-on-error: true
+      - name: Require all browser regressions to pass
+        if: always()
         run: |
-          npm run test:chat-layout
-          npm run test:ai-ui
-          npm run test:chat-market
-          npm run test:chat-stream
-          npm run test:chat-news
+          if [[ "${{ steps.chat-layout.outcome }}" == "failure" || \
+                "${{ steps.ai-routing.outcome }}" == "failure" || \
+                "${{ steps.market-context.outcome }}" == "failure" || \
+                "${{ steps.streaming-chat.outcome }}" == "failure" || \
+                "${{ steps.news-desk.outcome }}" == "failure" ]]; then
+            echo "One or more browser regression suites failed."
+            exit 1
+          fi
       - name: Validate Cloudflare Worker bundle
         run: npm run check-build
       - name: Validate Vercel package
