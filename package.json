@@ -3,10 +3,11 @@
   "private": true,
   "type": "commonjs",
   "scripts": {
-    "dev": "wrangler dev",
-    "publish": "wrangler publish",
-    "test": "node tests/analysis-engine.test.js && node tests/oanda-settings-guard.test.js && node --test tests/chat.test.mjs tests/chat-markdown.test.mjs tests/chat-stream.test.mjs tests/chat-timeouts.test.mjs tests/chat-model-settings.test.mjs tests/live-chat-verifier.test.mjs tests/nvidia-runtime.test.mjs tests/debate.test.mjs tests/chat-market.test.mjs tests/market-news.test.mjs tests/live-news-verifier.test.mjs tests/terminal-skills.test.mjs tests/economic-calendar.test.mjs",
-    "check-build": "wrangler deploy --dry-run",
+    "dev": "wrangler dev --config cloudflare-backend/wrangler.jsonc",
+    "dev:web": "node server.js",
+    "publish": "wrangler deploy --config cloudflare-backend/wrangler.jsonc",
+    "test": "node tests/analysis-engine.test.js && node tests/oanda-settings-guard.test.js && node --test tests/chat.test.mjs tests/chat-markdown.test.mjs tests/chat-stream.test.mjs tests/chat-timeouts.test.mjs tests/chat-model-settings.test.mjs tests/live-chat-verifier.test.mjs tests/nvidia-runtime.test.mjs tests/debate.test.mjs tests/chat-market.test.mjs tests/market-news.test.mjs tests/live-news-verifier.test.mjs tests/terminal-skills.test.mjs tests/economic-calendar.test.mjs tests/deployment-config.test.cjs && npm run test:backtest",
+    "check-build": "wrangler deploy --dry-run --config cloudflare-backend/wrangler.jsonc",
     "test:chat-layout": "node tests/chat-layout.browser.cjs",
     "build:vercel": "node tools/build-vercel.cjs",
     "test:ai-ui": "node tests/ai-routing.browser.cjs",
@@ -30,6 +31,6 @@
   "devDependencies": {
     "@vercel/nft": "1.11.0",
     "playwright": "1.64.1",
-    "wrangler": "^3.0.0"
+    "wrangler": "^4.176.0"
   }
 }
