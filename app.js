@@ -1848,6 +1848,11 @@ function renderMarketUI(a) {
 function renderLiquidityPoolsUI(pools, events) {
     const container = dom.get("#liquidityPoolsGrid");
     if (!container || !pools) return;
+    const poolsBadge = dom.get("#liquidityPoolsBadge");
+    if (poolsBadge) {
+        poolsBadge.textContent = "COMPUTED";
+        poolsBadge.className = "badge";
+    }
 
     // BUG FIX: Key the eventMap by the composite "shortName_price" string instead of
     // just shortName.  Using only shortName meant that all pools of the same type
@@ -1872,11 +1877,11 @@ function renderLiquidityPoolsUI(pools, events) {
             
             let statusClass = "active";
             let statusText = "Active";
-            if (ev && (ev.type === "SWEEP" || ev.type === "SWEPT")) { statusClass = "swept"; statusText = "Swept 🩸"; }
-            else if (ev && (ev.type === "BREAKOUT" || ev.type === "BROKEN")) { statusClass = "broken"; statusText = "Broken 💥"; }
-            else if (currentStatus === "SWEPT") { statusClass = "swept"; statusText = "Swept 🩸"; }
-            else if (currentStatus === "BROKEN") { statusClass = "broken"; statusText = "Broken 💥"; }
-            else if (currentStatus === "PENDING") { statusClass = "pending"; statusText = "Pending ⚠️"; }
+            if (ev && (ev.type === "SWEEP" || ev.type === "SWEPT")) { statusClass = "swept"; statusText = "Swept"; }
+            else if (ev && (ev.type === "BREAKOUT" || ev.type === "BROKEN")) { statusClass = "broken"; statusText = "Broken"; }
+            else if (currentStatus === "SWEPT") { statusClass = "swept"; statusText = "Swept"; }
+            else if (currentStatus === "BROKEN") { statusClass = "broken"; statusText = "Broken"; }
+            else if (currentStatus === "PENDING") { statusClass = "pending"; statusText = "Pending"; }
             else if (p.sessionStatus === "tracking") { statusClass = "tracking"; statusText = "Tracking"; }
             else if (p.sessionStatus === "locked") { statusClass = "active"; statusText = "Locked"; }
             return `<div class="pool-item">
@@ -1893,15 +1898,22 @@ function renderLiquidityPoolsUI(pools, events) {
     };
 
     container.innerHTML =
-        renderTier("🔴 Extreme Point", "extreme", pools.extreme, "tier-extreme") +
-        renderTier("🟠 Mid-Extreme Point", "midExtreme", pools.midExtreme, "tier-mid-extreme") +
-        renderTier("🟡 Decisional Point", "decisional", pools.decisional, "tier-decisional") +
-        renderTier("🟢 Inducement", "inducement", pools.inducement, "tier-inducement");
+        renderTier("Extreme Point", "extreme", pools.extreme, "tier-extreme") +
+        renderTier("Mid-Extreme Point", "midExtreme", pools.midExtreme, "tier-mid-extreme") +
+        renderTier("Decisional Point", "decisional", pools.decisional, "tier-decisional") +
+        renderTier("Inducement", "inducement", pools.inducement, "tier-inducement");
 }
 
 function renderLiquidityEventBox(events) {
     const container = dom.get("#liquidityEventBox");
     if (!container) return;
+
+    const monitorBadge = dom.get("#eventMonitorBadge");
+    if (monitorBadge && Array.isArray(events)) {
+        const confirmedCount = events.filter((event) => !event._dead).length;
+        monitorBadge.textContent = confirmedCount ? `${confirmedCount} EVENT${confirmedCount === 1 ? "" : "S"}` : "NO EVENTS";
+        monitorBadge.className = confirmedCount ? "badge" : "badge muted";
+    }
 
     if (!Array.isArray(events) || events.length === 0) {
         container.innerHTML = `<div class="liquidity-event-box"><div class="event-header"><span class="event-emoji">⏳</span><span class="event-title">No Confirmed Events</span></div><p style="color:var(--muted);font-size:0.85rem;margin:0.5rem 0 0;">Monitoring all liquidity pools for sweep or breakout confirmation on child-candle close.</p></div>`;
@@ -2308,6 +2320,11 @@ let lastGoldPrice = 2350.00;
 let dailyOpenGold = 2345.00;
 
 function updateRealTimeTracker(price, trend, structureEvents, fvgs, obs, decision) {
+  const pulse = document.getElementById("lifecyclePulse");
+  if (pulse) {
+    pulse.textContent = "ANALYSIS READY";
+    pulse.className = "badge";
+  }
   // Capture the latest dataset for interactive clicks
   state.latestTrackerData = {
     price,
@@ -2543,7 +2560,7 @@ function renderHeatmapUI(items) {
     const heatmapContent = dom.get("#heatmapContent");
     if (!heatmapContent) return;
     if (!items || !items.length) {
-        heatmapContent.innerHTML = `<p class="empty-hint">Initializing heatmap intelligence...</p>`;
+        heatmapContent.innerHTML = `<p class="empty-hint">Run a bot preview to load cross-asset sentiment.</p>`;
         return;
     }
     

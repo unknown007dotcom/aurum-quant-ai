@@ -33,12 +33,12 @@
   </script>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="preload" href="./assets/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=37">
+  <link rel="stylesheet" href="./styles.css?v=39">
 </head>
 <body>
   <!-- Notification Permission Banner -->
   <div id="notificationBanner" class="notification-banner" style="display:none;">
-    <span>🔔 Enable push notifications for real-time liquidity sweep & breakout alerts</span>
+    <span>Enable push notifications for real-time liquidity sweep and breakout alerts</span>
     <button id="notifEnableBtn" type="button" class="notif-enable-btn">Enable</button>
     <button id="notifDismissBtn" type="button" class="notif-dismiss-btn" title="Dismiss">×</button>
   </div>
@@ -51,8 +51,8 @@
       <nav class="rail-nav" aria-label="Dashboard sections">
         <a class="rail-link active" href="#market-chart"><span class="rail-mark">01</span> Overview</a>
         <a class="rail-link" href="#execution-console"><span class="rail-mark">02</span> Execution</a>
-        <a class="rail-link" href="#liquidityEventPanel"><span class="rail-mark">03</span> Liquidity events</a>
-        <a class="rail-link" href="#signal-review"><span class="rail-mark">04</span> Intelligence</a>
+        <a class="rail-link" href="#signal-review"><span class="rail-mark">03</span> Analysis</a>
+        <a class="rail-link" href="#liquidityEventPanel"><span class="rail-mark">04</span> Liquidity events</a>
         <a class="rail-link" href="#analysisSkillsPanel"><span class="rail-mark">05</span> Risk review</a>
       </nav>
       <div class="rail-bottom">
@@ -76,7 +76,7 @@
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l-3 2V11.5A8.5 8.5 0 0 1 9.5 3h3a8.5 8.5 0 0 1 8.5 8.5Z"/><path d="M7 9h8M7 13h5"/></svg>
           Open Mira
         </a>
-        <button id="settingsToggle" class="ghost-button" type="button">Settings <span aria-hidden="true">↗</span></button>
+        <button id="settingsToggle" class="ghost-button" type="button">Settings</button>
       </div>
     </header>
 
@@ -91,28 +91,28 @@
             <p class="panel-kicker">Real-Time Tracker</p>
             <h2>Institutional Signal Lifecycle</h2>
           </div>
-          <span id="lifecyclePulse" class="badge alert blink">LIVE SCANNING</span>
+          <span id="lifecyclePulse" class="badge muted">AWAITING PREVIEW</span>
         </div>
         <div class="lifecycle-container">
           <div class="lifecycle-steps">
-            <div id="stepDiscovery" class="lifecycle-step active">
-              <div class="step-icon">🔍</div>
+            <div id="stepDiscovery" class="lifecycle-step">
+              <div class="step-icon">01</div>
               <div class="step-content">
                 <h4>1. Discovery</h4>
-                <p id="discoveryStatus">Scanning OB & FVG zones...</p>
+                <p id="discoveryStatus">Waiting for a bot preview...</p>
               </div>
             </div>
             <div class="step-connector"></div>
             <div id="stepSweep" class="lifecycle-step">
-              <div class="step-icon">🪝</div>
+              <div class="step-icon">02</div>
               <div class="step-content">
                 <h4>2. Liquidity Hunt</h4>
-                <p id="sweepStatus">Monitoring liquidity sweeps...</p>
+                <p id="sweepStatus">Not scanned yet</p>
               </div>
             </div>
             <div class="step-connector"></div>
             <div id="stepChoch" class="lifecycle-step">
-              <div class="step-icon">⚡</div>
+              <div class="step-icon">03</div>
               <div class="step-content">
                 <h4>3. Character Shift</h4>
                 <p id="chochStatus">Awaiting M5/M15 CHoCH...</p>
@@ -120,7 +120,7 @@
             </div>
             <div class="step-connector"></div>
             <div id="stepTrigger" class="lifecycle-step">
-              <div class="step-icon">🎯</div>
+              <div class="step-icon">04</div>
               <div class="step-content">
                 <h4>4. Sniper Entry</h4>
                 <p id="triggerStatus">Awaiting 70.5% OTE retest...</p>
@@ -128,7 +128,7 @@
             </div>
             <div class="step-connector"></div>
             <div id="stepTarget" class="lifecycle-step">
-              <div class="step-icon">🏆</div>
+              <div class="step-icon">05</div>
               <div class="step-content">
                 <h4>5. Distribution</h4>
                 <p id="targetStatus">Awaiting TP target reach...</p>
@@ -140,19 +140,19 @@
         <div class="institutional-lifecycle-info" id="institutionalLifecycleInfo">
           <div class="lifecycle-info-row">
             <span class="lifecycle-info-dot dot-extreme"></span>
-            <div><strong>🔴 Extreme Point</strong><br><span style="color:var(--muted);font-size:0.8rem;">PMH/PML/PQH/PQL — Weekly child close</span></div>
+            <div><strong>Extreme Point</strong><br><span style="color:var(--muted);font-size:0.8rem;">PMH/PML/PQH/PQL — Weekly child close</span></div>
           </div>
           <div class="lifecycle-info-row">
             <span class="lifecycle-info-dot dot-mid-extreme"></span>
-            <div><strong>🟠 Mid-Extreme</strong><br><span style="color:var(--muted);font-size:0.8rem;">PDH/PDL (4H) / PWH/PWL (Daily)</span></div>
+            <div><strong>Mid-Extreme</strong><br><span style="color:var(--muted);font-size:0.8rem;">PDH/PDL (4H) / PWH/PWL (Daily)</span></div>
           </div>
           <div class="lifecycle-info-row">
             <span class="lifecycle-info-dot dot-decisional"></span>
-            <div><strong>🟡 Decisional</strong><br><span style="color:var(--muted);font-size:0.8rem;">Asian/London Session H/L — 1H child</span></div>
+            <div><strong>Decisional</strong><br><span style="color:var(--muted);font-size:0.8rem;">Asian/London Session H/L — 1H child</span></div>
           </div>
           <div class="lifecycle-info-row">
             <span class="lifecycle-info-dot dot-inducement"></span>
-            <div><strong>🟢 Inducement</strong><br><span style="color:var(--muted);font-size:0.8rem;">EQH/EQL, Swing Points, Round Numbers</span></div>
+            <div><strong>Inducement</strong><br><span style="color:var(--muted);font-size:0.8rem;">EQH/EQL, Swing Points, Round Numbers</span></div>
           </div>
         </div>
       </section>
@@ -164,7 +164,7 @@
             <p class="panel-kicker">CRT Parent/Child Classification</p>
             <h2>Institutional Liquidity Pools</h2>
           </div>
-          <span id="liquidityPoolsBadge" class="badge blink">LIVE</span>
+          <span id="liquidityPoolsBadge" class="badge muted">NOT COMPUTED</span>
         </div>
         <div class="liquidity-pools-grid" id="liquidityPoolsGrid">
           <p style="color:var(--muted);font-size:0.85rem;">Run a bot preview to compute liquidity pools from multi-timeframe OANDA data.</p>
@@ -179,20 +179,20 @@
             <h2>Liquidity Event Monitor</h2>
           </div>
           <div style="display:flex; align-items:center; gap:12px;">
-            <select id="eventFilterSelect" style="background:#1a2332; color:var(--text); border:1px solid rgba(255,255,255,0.1); border-radius:4px; padding:2px 6px; font-size:0.75rem; cursor:pointer; outline:none;">
-              <option value="all">🔍 All Events</option>
-              <option value="sweep">🩸 Sweeps Only</option>
-              <option value="breakout">💥 Breakouts Only</option>
-              <option value="extreme">🔴 Extreme Point</option>
-              <option value="midExtreme">🟠 Mid-Extreme</option>
-              <option value="decisional">🟡 Decisional</option>
+            <select id="eventFilterSelect" class="event-filter-select" aria-label="Filter liquidity events">
+              <option value="all">All events</option>
+              <option value="sweep">Sweeps only</option>
+              <option value="breakout">Breakouts only</option>
+              <option value="extreme">Extreme points</option>
+              <option value="midExtreme">Mid-extremes</option>
+              <option value="decisional">Decisional levels</option>
             </select>
-            <span id="eventMonitorBadge" class="badge muted">MONITORING</span>
+            <span id="eventMonitorBadge" class="badge muted">AWAITING SCAN</span>
           </div>
         </div>
         <div id="liquidityEventBox">
           <div class="liquidity-event-box">
-            <div class="event-header"><span class="event-emoji">⏳</span><span class="event-title">Awaiting Scan</span></div>
+            <div class="event-header"><span class="event-title">Awaiting scan</span></div>
             <p style="color:var(--muted);font-size:0.85rem;margin:0.5rem 0 0;">Run a bot preview to detect sweep or breakout events on child-candle closes.</p>
           </div>
         </div>
@@ -324,7 +324,7 @@
             <h2>Execution overview</h2>
           </div>
         </div>
-        <div id="summaryCards" class="summary-cards"></div>
+        <div id="summaryCards" class="summary-cards"><p class="empty-hint">Run a bot preview to populate the current market snapshot.</p></div>
         <div class="list-block">
           <h3>Trade Plan</h3>
           <ul id="tradePlanList" class="signal-list"></ul>
@@ -445,7 +445,7 @@
           <span id="scorecardBadge" class="badge muted">Not verified</span>
         </div>
         <div id="scorecardContent" class="scorecard-grid">
-           <!-- Dynamically filled -->
+          <p class="empty-hint">Confluence checks appear after a bot preview.</p>
         </div>
       </section>
 
@@ -487,7 +487,7 @@
         </div>
         <div id="heatmapContent" class="heatmap-grid">
            <!-- Dynamically filled with multi-pair sentiment -->
-           <p class="empty-hint">Initializing heatmap intelligence...</p>
+           <p class="empty-hint">Run a bot preview to load cross-asset sentiment.</p>
         </div>
       </section>
 
@@ -903,6 +903,7 @@
     </div>
   </aside>
 
-  <script src="./app.js?v=40"></script>
+  <script type="module" src="./modules/workspace-navigation.js?v=2"></script>
+  <script src="./app.js?v=41"></script>
 </body>
 </html>
