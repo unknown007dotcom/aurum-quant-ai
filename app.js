@@ -135,14 +135,6 @@ async function loadAiModelConfiguration(force = false) {
   try { return await aiModelRequest; } finally { aiModelRequest = null; }
 }
 
-const TIMEFRAME_TO_TRADINGVIEW = {
-  "1min": "1",
-  "15min": "15",
-  "1h": "60",
-  "4h": "240",
-  "1day": "D",
-};
-
 // --- DOM Mapping ---
 const dom = {
   get: (id) => document.querySelector(id),
@@ -3000,55 +2992,6 @@ function escapeHtml(value) {
         .replaceAll("'", "&#39;");
 }
 
-function applyChartFallback(message) {
-    const chart = dom.get("#tradingviewChart");
-    if (!chart) return;
-    chart.innerHTML = `<div class="empty-hint">${escapeHtml(message)}</div>`;
-}
-
-async function initTradingViewChart() {
-    const chart = dom.get("#tradingviewChart");
-    if (!chart) return;
-    chart.innerHTML = "";
-
-    const interval = TIMEFRAME_TO_TRADINGVIEW[state.selectedTimeframe] || "15";
-    if (!window.TradingView) {
-        await new Promise((resolve, reject) => {
-            const existing = document.querySelector('script[data-tv-widget="1"]');
-            if (existing) {
-                existing.addEventListener("load", resolve, { once: true });
-                existing.addEventListener("error", reject, { once: true });
-                return;
-            }
-            const script = document.createElement("script");
-            script.src = "https://s3.tradingview.com/tv.js";
-            script.async = true;
-            script.dataset.tvWidget = "1";
-            script.onload = resolve;
-            script.onerror = reject;
-            document.head.appendChild(script);
-        }).catch(() => {
-            applyChartFallback("TradingView failed to load. Refresh to retry the chart.");
-        });
-    }
-
-    if (!window.TradingView) return;
-    chart.innerHTML = "";
-    new window.TradingView.widget({
-        autosize: true,
-        symbol: "OANDA:XAUUSD",
-        interval,
-        timezone: state.selectedTimezone || "Asia/Kolkata",
-        theme: "dark",
-        style: "1",
-        locale: "en",
-        allow_symbol_change: false,
-        hide_top_toolbar: false,
-        hide_legend: false,
-        container_id: "tradingviewChart"
-    });
-}
-
 async function runLiquidityScanSilent() {
     if (state.isRunning) return; // Skip if main analysis is busy
     try {
@@ -3160,27 +3103,14 @@ window.addEventListener('DOMContentLoaded', () => {
     initCustomSelect("timeframeSelect", timeframeOptions, state.selectedTimeframe, async (val) => {
         state.selectedTimeframe = val;
         updateTimeframeUI(val);
-        dom.setStatus(`Timeframe changed to ${val}. Syncing chart...`);
-        try {
-            const chart = window.tvWidget;
-            if (chart && chart.chart) {
-                const tvInterval = val === "1day" ? "D" : 
-                                 val === "4h" ? "240" : 
-                                 val === "1h" ? "60" : 
-                                 val === "15min" ? "15" : "1";
-                chart.chart().setResolution(tvInterval);
-            }
-        } catch (e) {}
+        dom.setStatus(`Timeframe changed to ${val}. Updating Aurum Chart...`);
+        window.dispatchEvent(new CustomEvent("aurum:timeframe", { detail: val }));
     });
 
     initCustomSelect("timezoneSelect", timezoneOptions, "Asia/Kolkata", (val) => {
-        try {
-            const chart = window.tvWidget;
-            if (chart && chart.chart) {
-                chart.activeChart().setTimezone(val);
-                dom.setStatus(`Timezone updated to ${val}`);
-            }
-        } catch (e) {}
+        state.selectedTimezone = val;
+        window.dispatchEvent(new CustomEvent("aurum:timezone", { detail: val }));
+        dom.setStatus(`Chart timezone updated to ${val}`);
     });
 
     const settingsBtn = dom.get("#settingsToggle");
@@ -3575,7 +3505,6 @@ window.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    initTradingViewChart().catch(() => applyChartFallback("TradingView chart is temporarily unavailable."));
     if (!applyLocalFileModeGuard()) {
         dom.setStatus("Institutional OS: Bot console ready.");
     }

@@ -75,17 +75,6 @@ export function timeframeLabel(value) {
   return map[value] || value;
 }
 
-export function tradingViewInterval(value) {
-  const map = {
-    "1min": "1",
-    "15min": "15",
-    "1h": "60",
-    "4h": "240",
-    "1day": "D",
-  };
-  return map[value] || "15";
-}
-
 export function toIstTimeStr(date) {
   return new Intl.DateTimeFormat("en-GB", {
     hour: "2-digit",

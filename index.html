@@ -33,7 +33,7 @@
   </script>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="preload" href="./assets/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=39">
+  <link rel="stylesheet" href="./styles.css?v=41">
 </head>
 <body>
   <!-- Notification Permission Banner -->
@@ -201,15 +201,15 @@
       <section id="market-chart" class="panel chart-panel">
         <div class="panel-head">
           <div>
-            <p class="panel-kicker">Live Chart</p>
-            <h2>TradingView XAUUSD</h2>
+            <p class="panel-kicker">Aurum Charting · XAU/USD</p>
+            <h2>Aurum Chart</h2>
           </div>
           <div class="chart-meta">
             <span id="chartIntervalLabel" class="badge muted">15M</span>
           </div>
         </div>
         <div class="chart-shell compact-chart">
-          <div id="tradingviewChart" class="chart-canvas"></div>
+          <div id="aurumChart" class="chart-canvas"></div>
         </div>
       </section>
 
@@ -504,7 +504,7 @@
         </article>
         <article>
           <h3>XAUUSD liquidity and signal review</h3>
-          <p>Inspect liquidity pools, sweep or breakout events, session levels, and the TradingView XAUUSD chart alongside the bot’s current analysis state.</p>
+          <p>Inspect liquidity pools, sweep or breakout events, session levels, and Aurum’s independent XAU/USD chart alongside the bot’s current analysis state.</p>
         </article>
         <article>
           <h3>Gold trading controls and risk context</h3>
@@ -904,6 +904,7 @@
   </aside>
 
   <script type="module" src="./modules/workspace-navigation.js?v=2"></script>
-  <script src="./app.js?v=41"></script>
+  <script type="module" src="./modules/charting-system.js?v=2"></script>
+  <script src="./app.js?v=42"></script>
 </body>
 </html>
