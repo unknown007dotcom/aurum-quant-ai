@@ -32,10 +32,8 @@
     }
   </script>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=35">
+  <link rel="preload" href="./assets/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css?v=37">
 </head>
 <body>
   <!-- Notification Permission Banner -->
@@ -44,68 +42,48 @@
     <button id="notifEnableBtn" type="button" class="notif-enable-btn">Enable</button>
     <button id="notifDismissBtn" type="button" class="notif-dismiss-btn" title="Dismiss">×</button>
   </div>
-  <div class="shell">
+  <aside class="workspace-rail" aria-label="Workspace navigation">
+      <a class="rail-brand" href="./index.html" aria-label="Aurum Quant AI home">
+        <img src="./logo.svg" alt="" width="34" height="34">
+        <span>AURUM<small>QUANT AI</small></span>
+      </a>
+      <div class="rail-caption">WORKSPACE <span>01</span></div>
+      <nav class="rail-nav" aria-label="Dashboard sections">
+        <a class="rail-link active" href="#market-chart"><span class="rail-mark">01</span> Overview</a>
+        <a class="rail-link" href="#execution-console"><span class="rail-mark">02</span> Execution</a>
+        <a class="rail-link" href="#liquidityEventPanel"><span class="rail-mark">03</span> Liquidity events</a>
+        <a class="rail-link" href="#signal-review"><span class="rail-mark">04</span> Intelligence</a>
+        <a class="rail-link" href="#analysisSkillsPanel"><span class="rail-mark">05</span> Risk review</a>
+      </nav>
+      <div class="rail-bottom">
+        <span class="rail-status-dot" aria-hidden="true"></span>
+        <span>Personal workspace</span>
+      </div>
+    </aside>
+
+    <div class="shell">
     <header class="hero">
       <div class="hero-copy">
-        <div class="hero-brand">
-          <img src="./logo.svg" alt="Aurum Quant AI logo" class="hero-logo">
-          <span class="hero-brand-name">Aurum Quant AI</span>
+        <div class="hero-topline">
+          <span class="eyebrow">MARKET INTELLIGENCE / GOLD</span>
+          <span class="market-chip"><span class="market-chip-dot"></span> XAU / USD</span>
         </div>
-        <p class="eyebrow">XAUUSD Gold Analysis · SMC/ICT Market Structure</p>
         <h1>Aurum Quant AI for XAUUSD analysis.</h1>
-        <p class="lede">
-          Review XAU/USD charts, OANDA-backed market context, technical structure, and bot controls in one workspace.
-          Analysis outputs support your own review; they do not guarantee a market direction or trading result.
-        </p>
-        <div class="hero-inline">
-          <div class="hero-stat">
-            <span>Market</span>
-            <strong>XAUUSD</strong>
-          </div>
-          <div class="hero-stat">
-            <span>Experience</span>
-            <strong>Professional interface</strong>
-          </div>
-          <div class="hero-stat">
-            <span>Output</span>
-            <strong>Bot signal plus trade state</strong>
-          </div>
-        </div>
+        <p class="lede">A focused desk for reading gold markets, reviewing structure, and managing your analysis workflow.</p>
       </div>
       <div class="hero-actions">
         <a id="chatModeButton" class="ghost-button chat-mode-button" href="./chat.html">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l-3 2V11.5A8.5 8.5 0 0 1 9.5 3h3a8.5 8.5 0 0 1 8.5 8.5Z"/><path d="M7 9h8M7 13h5"/></svg>
-          Chat Mode
+          Open Mira
         </a>
-        <button id="settingsToggle" class="ghost-button" type="button">Settings</button>
+        <button id="settingsToggle" class="ghost-button" type="button">Settings <span aria-hidden="true">↗</span></button>
       </div>
     </header>
 
 
 
     <main class="layout">
-    <section class="seo-overview" aria-labelledby="seoOverviewTitle">
-      <div class="seo-overview-copy">
-        <p class="panel-kicker">Gold market tools · XAUUSD / XAU/USD</p>
-        <h2 id="seoOverviewTitle">Gold (XAUUSD) analysis in one workspace</h2>
-        <p>Aurum Quant AI brings gold charting, market context, technical analysis, and trading-bot controls together for XAU/USD review. Explore price structure with Smart Money Concepts (SMC) and Inner Circle Trader (ICT) terminology, then use the available data and controls to support your own decision-making.</p>
-      </div>
-      <div class="seo-feature-grid">
-        <article>
-          <h3>SMC/ICT market structure</h3>
-          <p>Review fair value gaps (FVGs), order blocks, breaks of structure (BOS), changes of character (CHoCH), reversal zones, and higher-timeframe alignment.</p>
-        </article>
-        <article>
-          <h3>XAUUSD liquidity and signal review</h3>
-          <p>Inspect liquidity pools, sweep or breakout events, session levels, and the TradingView XAUUSD chart alongside the bot’s current analysis state.</p>
-        </article>
-        <article>
-          <h3>Gold trading controls and risk context</h3>
-          <p>Use bot controls and bounded research checks for submitted market data, including OHLC quality, ATR volatility, and gross reward-to-risk review. These checks are not a backtest or a profitability estimate.</p>
-        </article>
-      </div>
-      <p class="seo-overview-note">Aurum Quant AI is an analysis and software tool, not a broker or investment adviser. Market data may be delayed or incomplete. Trading involves risk; no signal or tool can guarantee results.</p>
-    </section>
+
       <!-- Real-Time Tracker & Institutional Heatmap -->
       <section class="panel realtime-tracker-panel">
         <div class="panel-head">
@@ -220,7 +198,7 @@
         </div>
       </section>
 
-      <section class="panel chart-panel">
+      <section id="market-chart" class="panel chart-panel">
         <div class="panel-head">
           <div>
             <p class="panel-kicker">Live Chart</p>
@@ -235,7 +213,7 @@
         </div>
       </section>
 
-      <section class="panel control-panel">
+      <section id="execution-console" class="panel control-panel">
         <div class="panel-head">
           <div>
             <p class="panel-kicker">Execution</p>
@@ -339,7 +317,7 @@
         <p id="statusText" class="status-text">Ready to manage the bot.</p>
       </section>
 
-      <section class="panel summary-panel">
+      <section id="signal-review" class="panel summary-panel">
         <div class="panel-head">
           <div>
             <p class="panel-kicker">SMC/ICT Analysis</p>
@@ -513,11 +491,32 @@
         </div>
       </section>
 
+    <section class="seo-overview" aria-labelledby="seoOverviewTitle">
+      <div class="seo-overview-copy">
+        <p class="panel-kicker">Gold market tools · XAUUSD / XAU/USD</p>
+        <h2 id="seoOverviewTitle">Gold (XAUUSD) analysis in one workspace</h2>
+        <p>Aurum Quant AI brings gold charting, market context, technical analysis, and trading-bot controls together for XAU/USD review. Explore price structure with Smart Money Concepts (SMC) and Inner Circle Trader (ICT) terminology, then use the available data and controls to support your own decision-making.</p>
+      </div>
+      <div class="seo-feature-grid">
+        <article>
+          <h3>SMC/ICT market structure</h3>
+          <p>Review fair value gaps (FVGs), order blocks, breaks of structure (BOS), changes of character (CHoCH), reversal zones, and higher-timeframe alignment.</p>
+        </article>
+        <article>
+          <h3>XAUUSD liquidity and signal review</h3>
+          <p>Inspect liquidity pools, sweep or breakout events, session levels, and the TradingView XAUUSD chart alongside the bot’s current analysis state.</p>
+        </article>
+        <article>
+          <h3>Gold trading controls and risk context</h3>
+          <p>Use bot controls and bounded research checks for submitted market data, including OHLC quality, ATR volatility, and gross reward-to-risk review. These checks are not a backtest or a profitability estimate.</p>
+        </article>
+      </div>
+      <p class="seo-overview-note">Aurum Quant AI is an analysis and software tool, not a broker or investment adviser. Market data may be delayed or incomplete. Trading involves risk; no signal or tool can guarantee results.</p>
+    </section>
     </main>
     <footer class="site-footer">
       <p><strong>Aurum Quant AI</strong> provides software tools for XAUUSD market analysis and trading controls. Market data and signals may be delayed or incomplete; content is informational, not investment advice. Trading involves risk, and past results do not guarantee future outcomes.</p>
     </footer>
-  </div>
 
   <aside id="settingsPanel" class="settings-panel" aria-hidden="true">
     <div class="settings-card">
