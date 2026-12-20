@@ -38,7 +38,7 @@ test("public landing page has canonical, descriptive and social metadata without
   const index = read("index.html");
   assert.ok(index.includes("<title>Aurum Quant AI | XAUUSD Gold Analysis &amp; Trading Tools</title>"));
   assert.match(index, /<meta name="description" content="[^"]{80,180}">/);
-  assert.ok(index.includes("Aurum Quant AI: XAUUSD analysis and gold trading tools."));
+  assert.ok(index.includes("Aurum Quant AI for XAUUSD analysis."));
   for (const topic of ["XAUUSD", "XAU/USD", "SMC/ICT", "fair value gaps", "order blocks", "BOS", "CHoCH", "liquidity", "ATR volatility"])
     assert.ok(index.toLowerCase().includes(topic.toLowerCase()), `landing copy should describe ${topic}`);
   assert.ok(index.includes('class="seo-overview"'), "keyword context should be useful visible copy, not hidden metadata");
